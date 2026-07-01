@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DOCTORWALA Registration Price Pool</title>
+    
+    <link rel="icon" href="img/fav5.png" type="image/png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+        
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            overflow-x: hidden;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 1);
+            box-shadow: 0 10px 40px -10px rgba(0, 128, 128, 0.15);
+        }
+        
+        .wheel-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            aspect-ratio: 1/1;
+            margin: 0 auto;
+        }
+
+        .pointer {
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-top: 30px solid #0f766e; /* Deep Teal */
+            z-index: 30;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+        }
+        
+        /* Add a little inner glow to the pointer */
+        .pointer::after {
+            content: '';
+            position: absolute;
+            top: -28px;
+            left: -8px;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 22px solid #14b8a6; /* Teal-500 */
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            box-shadow: 0 0 0 12px rgba(255, 255, 255, 0.8),
+                        0 0 0 14px rgba(20, 184, 166, 0.3), /* teal ring */
+                        0 20px 40px rgba(0,0,0,0.15),
+                        inset 0 0 40px rgba(0,0,0,0.1);
+            transition: transform 6s cubic-bezier(0.2, 0.8, 0.1, 1);
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @keyframes orb-float {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        
+        .animate-orb {
+            animation: orb-float 15s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-teal-50 to-blue-50 text-slate-800 min-h-screen flex items-center justify-center p-4 sm:p-8 relative overflow-hidden">
+
+    <!-- Doctor background image -->
+    <img src="img/doctor.png" alt="Doctor Illustration" class="fixed -bottom-10 -left-10 w-[30rem] lg:w-[40rem] opacity-70 mix-blend-multiply pointer-events-none drop-shadow-2xl z-0 animate-float" style="animation-duration: 10s;">
+
+    <div class="glass-panel rounded-[2rem] p-8 lg:p-14 max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center relative z-10 overflow-hidden shadow-2xl">
+        
+        <!-- Top Right Settings (Wheel Size) -->
+        <div class="absolute top-6 right-6 z-50 flex flex-col items-end">
+             <label for="wheel-segments" class="text-[10px] font-bold text-teal-600 uppercase tracking-widest mb-1 bg-white/80 px-2 py-0.5 rounded-md backdrop-blur-sm shadow-sm border border-teal-50">Total Slices</label>
+             <input type="number" id="wheel-segments" min="2" max="200" value="40" 
+                  class="w-20 px-2 py-1.5 bg-white/90 backdrop-blur-md border border-teal-200 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent text-slate-700 font-extrabold text-sm text-center transition-shadow"
+                  oninput="this.value = this.value.replace(/[^0-9]/g, ''); if(this.value && this.value <= 200) updateSectors(this.value);"
+                  onchange="if(!this.value || this.value < 2) { this.value = 2; updateSectors(2); } else if(this.value > 200) { this.value = 200; updateSectors(200); }">
+        </div>
+
+        <!-- Decorative ambient medical orbs -->
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-teal-300 rounded-full mix-blend-multiply filter blur-[100px] opacity-40 animate-orb"></div>
+        <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-blue-300 rounded-full mix-blend-multiply filter blur-[100px] opacity-40 animate-orb" style="animation-delay: -5s;"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-emerald-200 rounded-full mix-blend-multiply filter blur-[150px] opacity-30 pointer-events-none animate-orb" style="animation-delay: -10s;"></div>
+
+        <!-- Left Content -->
+        <div class="relative z-10 flex flex-col justify-center text-center lg:text-left animate-float" style="animation-duration: 8s;">
+            
+            <!-- Logo -->
+            <div class="mb-8 mx-auto lg:mx-0 w-fit bg-white rounded-2xl p-3 shadow-sm border border-teal-50">
+                <img src="img/logo.png" alt="DOCTORWALA Logo" class="h-12 lg:h-14 w-auto object-contain">
+            </div>
+            
+            <div class="inline-block mx-auto lg:mx-0 bg-white border border-teal-200 rounded-full px-5 py-1.5 mb-6 text-sm font-semibold text-teal-700 tracking-widest uppercase w-fit shadow-sm">
+                Exclusive Welcome Offer
+            </div>
+            
+            <h1 class="text-5xl lg:text-6xl font-extrabold mb-6 leading-tight tracking-tight text-slate-800">
+                DOCTORWALA <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-500 via-blue-500 to-emerald-500">
+                    Registration Pool
+                </span>
+            </h1>
+            
+            <p class="text-slate-600 mb-10 text-lg lg:text-xl font-medium leading-relaxed max-w-lg mx-auto lg:mx-0">
+                Take a spin and claim exclusive rewards for your Doctorwala journey! Win premium listings, cash bonuses, and incredible discounts instantly.
+            </p>
+            
+            <!-- Result Display -->
+            <div id="result-display" class="hidden bg-white/90 backdrop-blur-md rounded-2xl p-6 text-center transform transition-all duration-500 scale-95 opacity-0 border-l-4 border-teal-500 mb-8 relative overflow-hidden shadow-lg group">
+                <div class="absolute inset-0 bg-gradient-to-r from-teal-50 to-blue-50 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <h3 class="text-sm uppercase tracking-widest text-slate-500 mb-2 font-bold">Congratulations!</h3>
+                <p id="prize-text" class="text-3xl lg:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-blue-600 mb-4 drop-shadow-sm"></p>
+                <button onclick="resetWheel()" class="text-sm text-teal-600 hover:text-teal-800 font-semibold transition-colors underline decoration-teal-300 hover:decoration-teal-600 underline-offset-4">Spin Again</button>
+            </div>
+            
+            <button id="spin-btn" class="group relative px-8 py-5 bg-gradient-to-r from-teal-500 via-blue-500 to-teal-500 text-white font-extrabold uppercase tracking-widest rounded-full text-lg shadow-[0_4px_20px_rgba(20,184,166,0.4)] hover:shadow-[0_8px_30px_rgba(20,184,166,0.6)] hover:-translate-y-1 transition-all duration-300 w-full md:w-auto overflow-hidden bg-[length:200%_auto] hover:bg-right z-10 mt-2">
+                <span class="relative z-10">Spin To Win Now!</span>
+                <div class="absolute inset-0 h-full w-full bg-white/20 group-hover:translate-x-full transition-transform duration-500 ease-in-out -translate-x-full skew-x-12"></div>
+            </button>
+            
+            <div class="mt-8 flex items-center justify-center lg:justify-start gap-6 text-slate-500">
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-teal-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                    <span class="text-sm font-semibold">100% Free to Spin</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-teal-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                    <span class="text-sm font-semibold">Instant Rewards</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Content: The Wheel -->
+        <div class="relative z-10 flex justify-center py-10 animate-float" style="animation-duration: 7s;">
+            <div class="wheel-container">
+                <div class="pointer"></div>
+                <!-- Inner shadow overlay -->
+                <div class="absolute inset-0 rounded-full shadow-[inset_0_0_20px_rgba(0,0,0,0.1)] pointer-events-none z-20"></div>
+                <!-- Center piece overlay -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full border-[6px] border-teal-500 bg-white backdrop-blur-md z-20 shadow-xl flex items-center justify-center">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-teal-400 to-blue-500 shadow-inner"></div>
+                </div>
+                <canvas id="wheel" width="800" height="800" class="relative z-10"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Professional medical/health color palette
+        const baseColors = [
+            '#0ea5e9', // Sky Blue
+            '#14b8a6', // Teal
+            '#06b6d4', // Cyan
+            '#3b82f6', // Blue
+            '#10b981', // Emerald
+            '#0284c7', // Light Blue
+            '#059669', // Green
+            '#0f766e'  // Deep Teal
+        ];
+        
+        let sectors = [];
+        let numSectors = 40;
+        let arc = 0;
+
+        function updateSectors(count) {
+            count = parseInt(count);
+            if (isNaN(count) || count < 2) return;
+            
+            numSectors = count;
+            arc = (2 * Math.PI) / numSectors;
+            
+            sectors = Array.from({ length: numSectors }, (_, i) => ({
+                color: baseColors[i % baseColors.length],
+                label: (i + 1).toString()
+            }));
+            
+            if (typeof ctx !== 'undefined') {
+                drawInitialWheel();
+            }
+        }
+
+        const canvas = document.getElementById('wheel');
+        const ctx = canvas.getContext('2d');
+        const spinBtn = document.getElementById('spin-btn');
+        const resultDisplay = document.getElementById('result-display');
+        const prizeText = document.getElementById('prize-text');
+        
+        // Initialize
+        updateSectors(40);
+        
+        // CSS rotation logic
+        let actualRotation = 0;
+        let isSpinning = false;
+
+        function drawInitialWheel() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < numSectors; i++) {
+                const angle = i * arc;
+                const radius = canvas.width / 2;
+                
+                // Draw sector
+                ctx.beginPath();
+                ctx.fillStyle = sectors[i].color;
+                ctx.moveTo(radius, radius);
+                ctx.arc(radius, radius, radius, angle, angle + arc);
+                ctx.lineTo(radius, radius);
+                ctx.fill();
+
+                // Separator lines
+                ctx.strokeStyle = "rgba(255,255,255,0.4)";
+                ctx.lineWidth = 3;
+                ctx.stroke();
+
+                // Draw Text
+                ctx.save();
+                ctx.translate(radius, radius);
+                ctx.rotate(angle + arc / 2);
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#ffffff";
+                
+                let fontSize = 20;
+                if (numSectors > 100) fontSize = 8;
+                else if (numSectors > 60) fontSize = 12;
+                else if (numSectors > 40) fontSize = 16;
+                else if (numSectors < 20) fontSize = 28;
+                
+                ctx.font = `800 ${fontSize}px Outfit, sans-serif`;
+                
+                // Light text shadow for legibility
+                ctx.shadowColor = "rgba(0,0,0,0.3)";
+                ctx.shadowBlur = 4;
+                ctx.shadowOffsetX = 1;
+                ctx.shadowOffsetY = 1;
+                
+                // Move text inwards from the edge
+                ctx.fillText(sectors[i].label, radius - 30, 7);
+                ctx.restore();
+            }
+        }
+
+        // Draw immediately
+        drawInitialWheel();
+        
+        // Spin Logic
+        spinBtn.addEventListener('click', () => {
+            if (isSpinning) return;
+            isSpinning = true;
+            
+            // Hide result smoothly if showing
+            resultDisplay.classList.add('hidden');
+            resultDisplay.classList.remove('scale-100', 'opacity-100');
+            resultDisplay.classList.add('scale-95', 'opacity-0');
+            
+            // Random spin amount: 6 to 10 full rotations + random angle
+            const spinDegrees = Math.floor(Math.random() * 360) + (360 * 8);
+            actualRotation += spinDegrees;
+            
+            // Apply CSS transform to spin
+            canvas.style.transform = `rotate(${actualRotation}deg)`;
+            
+            // Calculate winner and show after transition completes (6s)
+            setTimeout(() => {
+                const normalizedRotation = actualRotation % 360;
+                
+                // Pointer is fixed at top (270 degrees on standard polar coordinates)
+                // When wheel rotates R degrees clockwise, 
+                // the wheel coordinate that aligns with top is (270 - R + 360) % 360
+                const sectorAngle = 360 / numSectors;
+                const pointerAngle = (270 - normalizedRotation + 360) % 360;
+                
+                const winningIndex = Math.floor(pointerAngle / sectorAngle);
+                
+                // Trigger celebratory animation
+                prizeText.textContent = "Number " + sectors[winningIndex].label;
+                
+                resultDisplay.classList.remove('hidden');
+                // Force reflow for transition
+                void resultDisplay.offsetWidth;
+                
+                resultDisplay.classList.remove('scale-95', 'opacity-0');
+                resultDisplay.classList.add('scale-100', 'opacity-100');
+                
+                isSpinning = false;
+            }, 6000); // 6 seconds matches the CSS transition time
+        });
+        
+        window.resetWheel = function() {
+            resultDisplay.classList.remove('scale-100', 'opacity-100');
+            resultDisplay.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                resultDisplay.classList.add('hidden');
+            }, 500); // Wait for transition
+        }
+    </script>
+</body>
+</html>
